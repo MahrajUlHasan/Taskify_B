@@ -13,6 +13,8 @@ public interface CategoryRepository extends JpaRepository<Category, UUID> {
 
     @Query("Select c from Category c left join fetch c.tasks")
     public List<Category> findallWithTaskCount();
+
+    public boolean existsByNameIgnoreCase(String name);
 }
 
 
